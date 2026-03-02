@@ -2,9 +2,9 @@
 const today = new Date();
 ---
 
-<footer>
+<footer class="py-8 px-4 pb-24 bg-black text-gray-300 text-center">
 	&copy; {today.getFullYear()} Your name here. All rights reserved.
-	<div class="social-links">
+	<div class="social-links flex justify-center gap-4 mt-4">
 		<a href="https://m.webtoo.ls/@astro" target="_blank">
 			<span class="sr-only">Follow Astro on Mastodon</span>
 			<svg
@@ -40,12 +40,6 @@ const today = new Date();
 	</div>
 </footer>
 <style>
-	footer {
-		padding: 2em 1em 6em 1em;
-		background: linear-gradient(var(--gray-gradient)) no-repeat;
-		color: rgb(var(--gray));
-		text-align: center;
-	}
 	.social-links {
 		display: flex;
 		justify-content: center;
@@ -54,9 +48,9 @@ const today = new Date();
 	}
 	.social-links a {
 		text-decoration: none;
-		color: rgb(var(--gray));
+		color: inherit;
 	}
 	.social-links a:hover {
-		color: rgb(var(--gray-dark));
+		color: white;
 	}
 </style>

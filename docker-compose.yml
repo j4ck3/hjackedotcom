@@ -1,0 +1,22 @@
+services:
+  web:
+    image: ${CI_REGISTRY_IMAGE:-registry.gitlab.com/your-namespace/hjackedotcom}:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    networks:
+      - traefik
+    labels:
+      - "traefik.enable=true"
+      # HTTPS
+      - "traefik.http.routers.hjackedotcom.rule=Host(`hjacke.com`)"
+      - "traefik.http.routers.hjackedotcom.entrypoints=websecure"
+      - "traefik.http.routers.hjackedotcom.tls=true"
+      - "traefik.http.services.hjackedotcom.loadbalancer.server.port=8080"
+      # HTTP -> HTTPS redirect
+      - "traefik.http.middlewares.hjackedotcom-redirect.redirectscheme.scheme=https"
+      - "traefik.http.routers.hjackedotcom-http.rule=Host(`hjacke.com`)"
+      - "traefik.http.routers.hjackedotcom-http.entrypoints=web"
+      - "traefik.http.routers.hjackedotcom-http.middlewares=hjackedotcom-redirect"
+
+networks:
+  traefik:
+    external: true
