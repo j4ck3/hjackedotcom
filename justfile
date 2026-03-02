@@ -53,7 +53,7 @@ format:
 # List files with uncommitted changes
 changed:
 	git status -s
-
+    
 # Stage, commit, lint+build, then push if all pass (shows changes, prompts for message)
 ship:
 	#!/usr/bin/env bash
