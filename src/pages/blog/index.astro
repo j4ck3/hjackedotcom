@@ -21,23 +21,27 @@ const posts = (await getCollection('blog')).sort(
 		<Header />
 		<main class="w-[960px] max-w-[calc(100%-2em)] mx-auto py-12 px-4">
 			<section>
-				<ul class="flex flex-wrap gap-8 list-none m-0 p-0">
-					{
-						posts.map((post, i) => (
-							<li class={i === 0 ? 'w-full mb-4 text-center' : 'w-full max-md:text-center md:w-[calc(50%-1rem)]'}>
-								<a href={`/blog/${post.id}/`} class="block no-underline transition-all duration-200 group">
-									{post.data.heroImage && (
-										<Image width={720} height={360} src={post.data.heroImage} alt="" class={`mb-2 rounded-xl ${i === 0 ? 'w-full' : ''} group-hover:shadow-[0_2px_6px_rgba(96,115,159,0.25)]`} />
-									)}
-									<h4 class="m-0 text-white leading-none text-2xl md:text-4xl group-hover:text-[#2337ff]">{post.data.title}</h4>
-									<p class="m-0 text-gray-300 group-hover:text-[#2337ff]">
-										<FormattedDate date={post.data.pubDate} />
-									</p>
-								</a>
-							</li>
-						))
-					}
-				</ul>
+				{posts.length > 0 ? (
+					<ul class="flex flex-wrap gap-8 list-none m-0 p-0">
+						{
+							posts.map((post, i) => (
+								<li class={i === 0 ? 'w-full mb-4 text-center' : 'w-full max-md:text-center md:w-[calc(50%-1rem)]'}>
+									<a href={`/blog/${post.id}/`} class="block no-underline transition-all duration-200 group">
+										{post.data.heroImage && (
+											<Image width={720} height={360} src={post.data.heroImage} alt="" class={`mb-2 rounded-xl ${i === 0 ? 'w-full' : ''} group-hover:shadow-[0_2px_6px_rgba(96,115,159,0.25)]`} />
+										)}
+										<h4 class="m-0 text-white leading-none text-2xl md:text-4xl group-hover:text-[#2337ff]">{post.data.title}</h4>
+										<p class="m-0 text-gray-300 group-hover:text-[#2337ff]">
+											<FormattedDate date={post.data.pubDate} />
+										</p>
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				) : (
+					<p class="text-gray-400 m-0">No posts yet.</p>
+				)}
 			</section>
 		</main>
 		<Footer />
