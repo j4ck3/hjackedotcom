@@ -40,7 +40,8 @@ deploy-dev:
   script:
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
     - cd "$DEPLOY_PATH"
-    - docker compose -f compose.yml pull
-    - docker compose -f compose.yml up -d
+    - export COMPOSE_PROJECT_NAME="${COMPOSE_PROJECT_NAME:-hjackedotcom}"
+    - docker compose -f compose.yml -p "$COMPOSE_PROJECT_NAME" pull
+    - docker compose -f compose.yml -p "$COMPOSE_PROJECT_NAME" up -d --pull always --remove-orphans
   rules:
     - if: $CI_COMMIT_BRANCH == "master"
