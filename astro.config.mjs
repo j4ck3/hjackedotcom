@@ -12,15 +12,12 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   site: "https://example.com",
   integrations: [mdx(), sitemap(), svelte()],
+  // Astro 5.4+ native option; vite.preview.allowedHosts is NOT used by astro preview (see withastro/astro#13060)
+  server: {
+    allowedHosts: true,
+  },
 
   vite: {
     plugins: [tailwindcss()],
-    // Accept any Host when behind Traefik/Cloudflare (they forward the original host)
-    server: {
-      allowedHosts: true,
-    },
-    preview: {
-      allowedHosts: true,
-    },
   },
 });

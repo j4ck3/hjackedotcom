@@ -8,7 +8,7 @@ build-and-push:
   variables:
     DOCKER_HOST: unix:///var/run/docker.sock
   before_script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
     - docker buildx use default 2>/dev/null || docker buildx create --use --name ci-arm64
   script:
     - VERSION=$(git describe --tags --always 2>/dev/null | sed 's/^v//' || echo "${CI_COMMIT_SHORT_SHA}")
@@ -38,7 +38,7 @@ deploy-dev:
   needs:
     - job: build-and-push
   script:
-    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
     - cd "$DEPLOY_PATH"
     - export COMPOSE_PROJECT_NAME="${COMPOSE_PROJECT_NAME:-hjackedotcom}"
     - docker compose -f compose.yml -p "$COMPOSE_PROJECT_NAME" pull
