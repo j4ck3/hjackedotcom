@@ -15,11 +15,12 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    // Accept any Host when behind Traefik/Cloudflare (they forward the original host)
     server: {
-      allowedHosts: ["hjacke.com"],
+      allowedHosts: true,
     },
     preview: {
-      allowedHosts: ["hjacke.com"],
+      allowedHosts: true,
     },
   },
 });
