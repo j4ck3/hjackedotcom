@@ -1,7 +1,9 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
+import AsciiPlayer from '../components/AsciiPlayer.svelte';
 import '../styles/global.css';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import projectsAscii from '../assets/ascii/projects.json';
 ---
 
 <!doctype html>
@@ -14,24 +16,65 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	</head>
 	<body>
 		<main class="landing">
-			<nav class="flex flex-col items-center gap-6 font-mono text-sm text-white" style="font-family: 'Ubuntu Mono', monospace;">
-				<a href="/" class="text-white no-underline hover:opacity-90">Home</a>
-				<a href="/blog" class="text-white no-underline hover:opacity-90">Blog</a>
-				<a href="/about" class="text-white no-underline hover:opacity-90">About</a>
-			</nav>
+			<div class="landing-wrap">
+				<div class="ascii-bg" aria-hidden="true">
+					<AsciiPlayer data={projectsAscii} client:visible />
+				</div>
+				<nav class="landing-nav">
+					<a href="/" class="text-white no-underline hover:opacity-90">Home</a>
+					<a href="/blog" class="text-white no-underline hover:opacity-90">Blog</a>
+					<a href="/about" class="text-white no-underline hover:opacity-90">About</a>
+					<a href="/projects" class="text-white no-underline hover:opacity-90">Projects</a>
+					<a href="/links" class="text-white no-underline hover:opacity-90">Links & Contact</a>
+				</nav>
+			</div>
 		</main>
 		<style>
 			main.landing {
+				margin: 0;
+				padding: 0;
 				width: 100%;
-				max-width: none;
+				min-height: 100vh;
+				height: 100vh;
+				background: black;
+				box-sizing: border-box;
+			}
+			.landing-wrap {f
+				position: relative;
+				width: 100%;
+				height: 100%;
 				min-height: 100vh;
 				display: flex;
 				align-items: center;
 				justify-content: center;
-				margin: 0;
-				padding: 0;
+				box-sizing: border-box;
 			}
-			main.landing nav a {
+			.ascii-bg {
+				position: absolute;
+				inset: 0;
+				z-index: 0;
+				opacity: 0;
+				transition: opacity 0.4s ease;
+				pointer-events: none;
+			}
+			.landing-wrap:has(a[href="/projects"]:hover) .ascii-bg {
+				opacity: 1;
+			}
+			.landing-wrap:has(a[href="/projects"]:hover) nav.landing-nav {
+				text-shadow: 0 0 6px rgba(0,0,0,0.95), 0 1px 2px rgba(0,0,0,0.9);
+			}
+			nav.landing-nav {
+				position: relative;
+				z-index: 1;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 1.5rem;
+				font-family: "Ubuntu Mono", monospace;
+				font-size: 0.875rem;
+				color: white;
+			}
+			nav.landing-nav a {
 				color: white;
 			}
 		</style>

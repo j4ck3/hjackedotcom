@@ -2,9 +2,8 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
-import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
-import Header from '../../components/Header.astro';
+import '../../styles/global.css';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
 
 const posts = (await getCollection('blog')).sort(
@@ -15,35 +14,60 @@ const posts = (await getCollection('blog')).sort(
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead title={`Blog | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
 	</head>
 	<body>
-		<Header />
-		<main class="w-[960px] max-w-[calc(100%-2em)] mx-auto py-12 px-4">
-			<section>
-				{posts.length > 0 ? (
-					<ul class="flex flex-wrap gap-8 list-none m-0 p-0">
-						{
-							posts.map((post, i) => (
-								<li class={i === 0 ? 'w-full mb-4 text-center' : 'w-full max-md:text-center md:w-[calc(50%-1rem)]'}>
-									<a href={`/blog/${post.id}/`} class="block no-underline transition-all duration-200 group">
-										{post.data.heroImage && (
-											<Image width={720} height={360} src={post.data.heroImage} alt="" class={`mb-2 rounded-xl ${i === 0 ? 'w-full' : ''} group-hover:shadow-[0_2px_6px_rgba(96,115,159,0.25)]`} />
-										)}
-										<h4 class="m-0 text-white leading-none text-2xl md:text-4xl group-hover:text-[#2337ff]">{post.data.title}</h4>
-										<p class="m-0 text-gray-300 group-hover:text-[#2337ff]">
-											<FormattedDate date={post.data.pubDate} />
-										</p>
-									</a>
-								</li>
-							))
-						}
-					</ul>
-				) : (
-					<p class="text-gray-400 m-0">No posts yet.</p>
-				)}
-			</section>
+		<main class="landing">
+			<div class="flex flex-col items-center gap-10 font-mono text-sm text-white" style="font-family: 'Ubuntu Mono', monospace;">
+				<nav class="flex flex-col items-center gap-6">
+					<a href="/" class="text-white no-underline hover:opacity-90">Home</a>
+					<a href="/blog" class="text-white no-underline hover:opacity-90">Blog</a>
+					<a href="/about" class="text-white no-underline hover:opacity-90">About</a>
+					<a href="/projects" class="text-white no-underline hover:opacity-90">Projects</a>
+					<a href="/links" class="text-white no-underline hover:opacity-90">Links & Contact</a>
+				</nav>
+				<section class="flex flex-col items-center gap-6 pt-4 border-t border-gray-600 w-full max-w-md">
+					{posts.length > 0 ? (
+						<ul class="flex flex-col gap-6 list-none m-0 p-0 w-full">
+							{
+								posts.map((post) => (
+									<li>
+										<a href={`/blog/${post.id}/`} class="block no-underline group">
+											{post.data.heroImage && (
+												<Image width={720} height={360} src={post.data.heroImage} alt="" class="mb-2 rounded-xl w-full group-hover:opacity-90" />
+											)}
+											<h2 class="m-0 text-base font-normal text-white group-hover:opacity-90">{post.data.title}</h2>
+											<p class="m-0 text-gray-400 text-sm group-hover:opacity-90">
+												<FormattedDate date={post.data.pubDate} />
+											</p>
+										</a>
+									</li>
+								))
+							}
+						</ul>
+					) : (
+						<p class="text-gray-400 m-0">No posts yet.</p>
+					)}
+				</section>
+			</div>
 		</main>
-		<Footer />
+		<style>
+			main.landing {
+				width: 100%;
+				max-width: none;
+				min-height: 100vh;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				margin: 0;
+				padding: 0;
+			}
+			main.landing a {
+				color: white;
+			}
+		</style>
 	</body>
 </html>

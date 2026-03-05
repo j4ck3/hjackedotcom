@@ -1,0 +1,78 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import '../styles/global.css';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`Projects | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+	</head>
+	<body>
+		<main class="landing">
+			<div class="flex flex-col items-center gap-10 font-mono text-sm text-white" style="font-family: 'Ubuntu Mono', monospace;">
+				<nav class="flex flex-col items-center gap-6">
+					<a href="/" class="text-white no-underline hover:opacity-90">Home</a>
+					<a href="/blog" class="text-white no-underline hover:opacity-90">Blog</a>
+					<a href="/about" class="text-white no-underline hover:opacity-90">About</a>
+					<a href="/projects" class="text-white no-underline hover:opacity-90">Projects</a>
+					<a href="/links" class="text-white no-underline hover:opacity-90">Links & Contact</a>
+				</nav>
+				<section class="flex flex-col items-center gap-6 pt-4 border-t border-gray-600 w-full max-w-md">
+					<article class="flex flex-col gap-2 text-center">
+						<h2 class="m-0 text-base font-normal text-white">muddra.com</h2>
+						<p class="m-0 text-gray-400 text-sm">A website for my dad's business, for publicity and information. Specialists in waterfront construction, dredging, excavation and shoreline works</p>
+						<a href="https://github.com/j4ck3/muddra.com" target="_blank" rel="noopener noreferrer" class="text-white no-underline hover:opacity-90 text-sm">View on GitHub →</a>
+					</article>
+				</section>
+				<section class="flex flex-col items-center gap-6 pt-4 border-t border-gray-600 w-full max-w-md">
+					<article class="flex flex-col gap-2 text-center">
+						<h2 class="m-0 text-base font-normal text-white">rjhdesign.se</h2>
+						<p class="m-0 text-gray-400 text-sm">Selling custom 3D-printed stamps designed specifically for your ceramic creations!</p>
+						<a href="https://github.com/j4ck3/3dcommerce" target="_blank" rel="noopener noreferrer" class="text-white no-underline hover:opacity-90 text-sm">View on GitHub →</a>
+					</article>
+				</section>
+				<section class="flex flex-col items-center gap-6 pt-4 border-t border-gray-600 w-full max-w-md">
+					<article class="flex flex-col gap-2 text-center">
+						<h2 class="m-0 text-base font-normal text-white">edlundfia.se</h2>
+						<p class="m-0 text-gray-400 text-sm">A website for my mother's business, where she sells her original paintings and handmade ceramic pieces.</p>
+						<a href="https://gitlab.com/j4ck3-group/mammas-hemsida" target="_blank" rel="noopener noreferrer" class="text-white no-underline hover:opacity-90 text-sm">View on Gitlab →</a>
+					</article>
+				</section>
+				<section class="flex flex-col items-center gap-6 pt-4 border-t border-gray-600 w-full max-w-md">
+					<article class="flex flex-col gap-2 text-center">
+						<h2 class="m-0 text-base font-normal text-white">bolaget.hjacke.com</h2>
+						<p class="m-0 text-gray-400 text-sm">Quickly get stock status of your favorite liqueurs from Systembolaget, a state-owned liquor store chain in Sweden. The scirpt that scrapes the site often brakes because the website is generating new names as hashes as classnamess</p>
+						<a href="https://gitlab.com/j4ck3-group/bolaget-skraparen" target="_blank" rel="noopener noreferrer" class="text-white no-underline hover:opacity-90 text-sm">View on Gitlab →</a>
+					</article>
+				</section>
+				<section class="flex flex-col items-center gap-6 pt-4 border-t border-gray-600 w-full max-w-md">
+					<article class="flex flex-col gap-2 text-center">
+						<h2 class="m-0 text-base font-normal text-white">Computer builds.</h2>
+						<p class="m-0 text-gray-400 text-sm">I have one home server running Unraid <a href="https://se.pcpartpicker.com/b/pfZZxr">here.</a></p>
+						<p class="m-0 text-gray-400 text-sm">and another mini  homelab rack that i 3dprinted. specs and images on <a href="https://se.pcpartpicker.com/b/jdFgXL" target="_blank" rel="noopener noreferrer" class="text-white no-underline hover:opacity-90 text-sm">se.pcparticker.com</a></p>
+					</article>
+				</section>
+			</div>
+		</main>
+		<style>
+			main.landing {
+				width: 100%;
+				max-width: none;
+				min-height: 100vh;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				margin: 0;
+				padding: 0;
+			}
+			main.landing a {
+				color: white;
+			}
+		</style>
+	</body>
+</html>
