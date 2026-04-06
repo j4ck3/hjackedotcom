@@ -3,3 +3,4 @@
 
 export const SITE_TITLE = 'j4ck3';
 export const SITE_DESCRIPTION = 'Welcome to my website!';
+export const CONTACT_EMAIL = 'jacobhallgren@live.se';

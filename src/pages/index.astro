@@ -1,9 +1,12 @@
 ---
+import { Image } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
-import AsciiPlayer from '../components/AsciiPlayer.svelte';
+import ProjectBox from '../components/ProjectBox.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import TerminalFrame from '../components/TerminalFrame.astro';
 import '../styles/global.css';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
-import projectsAscii from '../assets/ascii/projects.json';
+import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import portraitImg from '../assets/94866858.jpeg';
 ---
 
 <!doctype html>
@@ -14,68 +17,225 @@ import projectsAscii from '../assets/ascii/projects.json';
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
 	</head>
-	<body>
+	<body class="jd-site">
 		<main class="landing">
-			<div class="landing-wrap">
-				<div class="ascii-bg" aria-hidden="true">
-					<AsciiPlayer data={projectsAscii} client:visible />
+			<div class="landing-layout">
+				<div class="landing-wrap">
+					<div class="landing-content">
+						<TerminalFrame class="intro-frame">
+							<span slot="title">About</span>
+							<div class="intro-frame-body">
+								<Image
+									src={portraitImg}
+									alt="Portrait"
+									width={277}
+									height={277}
+									loading="eager"
+									class="landing-portrait"
+								/>
+								<article class="landing-about font-mono text-xs w-full text-[var(--jd-text)]">
+									<div class="flex flex-col gap-2.5 text-[var(--jd-muted)] text-xs leading-relaxed text-left">
+										<p class="m-0">
+											Hello there websurfer, I'm Jacob and this is my webpage. I build things on the web and enjoy exploring, learning, developing software.
+										</p>
+										<p class="m-0">
+											Linux enjoyer. Mostly using Arch Linux, btw.
+										</p>
+										<p class="m-0">
+											When I'm not at the keyboard i work fulltime at an airport.
+										</p>
+										<p class="m-0">
+											<a href="https://mullvad.net/en/chatcontrol/stop-chatcontrol" target="_blank" rel="noopener noreferrer" class="text-[var(--jd-bright)] no-underline hover:opacity-90 text-xs">Article about chatcontrol by Mullvad that i think is important.</a>
+										</p>
+									</div>
+								</article>
+								<nav class="landing-nav">
+									<a href="/blog" class="text-[var(--jd-bright)] no-underline hover:opacity-90">My Blog</a>
+								</nav>
+							</div>
+						</TerminalFrame>
+						<section id="links" class="flex flex-col items-center gap-4 pt-4 w-full max-w-md font-mono text-sm">
+							<a href="https://github.com/j4ck3" target="_blank" rel="noopener noreferrer" class="text-[var(--jd-bright)] no-underline hover:opacity-90">github.com/j4ck3</a>
+							<a href="https://gitlab.com/j4ck3" target="_blank" rel="noopener noreferrer" class="text-[var(--jd-bright)] no-underline hover:opacity-90">gitlab.com/j4ck3</a>
+							<a href="https://www.youtube.com/@j4ck3" target="_blank" rel="noopener noreferrer" class="text-[var(--jd-bright)] no-underline hover:opacity-90">www.youtube.com/@j4ck3</a>
+							<a href="https://t.me/j4kck3wastaken" target="_blank" rel="noopener noreferrer" class="text-[var(--jd-bright)] no-underline hover:opacity-90">t.me/j4ck3wastaken</a>
+							<a href={`mailto:${CONTACT_EMAIL}`} class="text-[var(--jd-bright)] no-underline hover:opacity-90">{CONTACT_EMAIL}</a>
+						</section>
+					</div>
 				</div>
-				<nav class="landing-nav">
-					<a href="/" class="text-white no-underline hover:opacity-90">Home</a>
-					<a href="/blog" class="text-white no-underline hover:opacity-90">Blog</a>
-					<a href="/about" class="text-white no-underline hover:opacity-90">About</a>
-					<a href="/projects" class="text-white no-underline hover:opacity-90">Projects</a>
-					<a href="/links" class="text-white no-underline hover:opacity-90">Links & Contact</a>
-				</nav>
+				<div
+					id="projects"
+					class="projects-column min-w-0 flex flex-col items-center gap-8 font-mono text-sm text-[var(--jd-text)] px-4 pb-12 lg:items-start lg:pb-12 lg:pt-6 lg:w-full"
+					style="font-family: 'Ubuntu Mono', monospace;"
+				>
+          <h2 class="projects-heading m-0 w-full max-w-md text-sm font-normal text-[var(--jd-bright)] text-center lg:max-w-none lg:text-left">Websites & projects</h2>
+				<section class="flex flex-col items-center gap-3 pt-1 w-full max-w-md lg:items-start lg:max-w-none lg:text-left">
+					<ProjectBox title="muddra.com">
+						<p class="m-0 text-[var(--jd-muted)]">A website for my dad's business, for publicity and information. Specialists in waterfront construction, dredging, excavation and shoreline works</p>
+						<a href="https://github.com/j4ck3/muddra.com" target="_blank" rel="noopener noreferrer" class="text-[var(--jd-bright)] no-underline hover:opacity-90">View on GitHub →</a>
+					</ProjectBox>
+				</section>
+				<section class="flex flex-col items-center gap-3 pt-1 w-full max-w-md lg:items-start lg:max-w-none">
+					<ProjectBox title="rjhdesign.se">
+						<p class="m-0 text-[var(--jd-muted)]">Selling custom 3D-printed stamps designed specifically for your ceramic creations!</p>
+						<a href="https://github.com/j4ck3/3dcommerce" target="_blank" rel="noopener noreferrer" class="text-[var(--jd-bright)] no-underline hover:opacity-90">View on GitHub →</a>
+					</ProjectBox>
+				</section>
+				<section class="flex flex-col items-center gap-3 pt-1 w-full max-w-md lg:items-start lg:max-w-none">
+					<ProjectBox title="edlundfia.se">
+						<p class="m-0 text-[var(--jd-muted)]">A website for my mother's business, where she sells her original paintings and handmade ceramic pieces. test.edlundfia.se</p>
+						<a href="https://gitlab.com/j4ck3-group/mammas-hemsida" target="_blank" rel="noopener noreferrer" class="text-[var(--jd-bright)] no-underline hover:opacity-90">View on Gitlab →</a>
+					</ProjectBox>
+				</section>
+				<section class="flex flex-col items-center gap-3 pt-1 w-full max-w-md lg:items-start lg:max-w-none">
+					<ProjectBox title="bolaget.hjacke.com">
+						<p class="m-0 text-[var(--jd-muted)]">Quickly get stock status of your favorite liqueurs from Systembolaget, a state-owned liquor store chain in Sweden. The scirpt that scrapes the site often brakes because the website is generating new names as hashes as classnamess</p>
+						<a href="https://gitlab.com/j4ck3-group/bolaget-skraparen" target="_blank" rel="noopener noreferrer" class="text-[var(--jd-bright)] no-underline hover:opacity-90">View on Gitlab →</a>
+					</ProjectBox>
+				</section>
+				<section class="flex flex-col items-center gap-3 pt-1 w-full max-w-md lg:items-start lg:max-w-none">
+					<ProjectBox title="Computer builds.">
+						<p class="m-0 text-[var(--jd-muted)]">I have one home server running Unraid <a href="https://se.pcpartpicker.com/b/pfZZxr" class="text-[var(--jd-bright)] no-underline hover:opacity-90">here.</a></p>
+						<p class="m-0 text-[var(--jd-muted)]">and another mini  homelab rack that i 3dprinted. specs and images on <a href="https://se.pcpartpicker.com/b/jdFgXL" target="_blank" rel="noopener noreferrer" class="text-[var(--jd-bright)] no-underline hover:opacity-90">se.pcparticker.com</a></p>
+					</ProjectBox>
+				</section>
+				<section class="flex flex-col items-center gap-3 pt-1 w-full max-w-md lg:items-start lg:max-w-none">
+					<ProjectBox title="Dotfiles">
+						<p class="m-0 text-[var(--jd-muted)]">Dotfiles for my machines.</p>
+						<a href="https://github.com/j4ck3/dotfiles" target="_blank" rel="noopener noreferrer" class="text-[var(--jd-bright)] no-underline hover:opacity-90">View on GitHub →</a>
+					</ProjectBox>
+				</section>
+				<section class="flex flex-col items-center gap-3 pt-1 w-full max-w-md lg:items-start lg:max-w-none">
+					<ProjectBox title="Docker compose">
+						<p class="m-0 text-[var(--jd-muted)]">selfhosted applications in docker compose</p>
+						<a href="https://github.com/j4ck3/c" target="_blank" rel="noopener noreferrer" class="text-[var(--jd-bright)] no-underline hover:opacity-90">View on GitHub →</a>
+					</ProjectBox>
+				</section>
+				</div>
 			</div>
 		</main>
+		<SiteFooter />
 		<style>
 			main.landing {
 				margin: 0;
 				padding: 0;
 				width: 100%;
 				min-height: 100vh;
-				height: 100vh;
-				background: black;
+				overflow-x: visible;
+				background: var(--jd-bg);
 				box-sizing: border-box;
 			}
-			.landing-wrap {f
+			.landing-layout {
+				display: flex;
+				flex-direction: column;
+				width: 100%;
+				min-height: 100vh;
+				box-sizing: border-box;
+			}
+			@media (min-width: 1024px) {
+				.landing-layout {
+					display: grid;
+					/* minmax(0,1fr) avoids grid min-content blowout from long unicode ruler runs */
+					grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+					gap: 2rem;
+					align-items: start;
+					max-width: 72rem;
+					margin-inline: auto;
+					padding: 2rem 1.5rem;
+					min-height: 100vh;
+				}
+			}
+			.landing-wrap {
 				position: relative;
 				width: 100%;
 				height: 100%;
 				min-height: 100vh;
+				min-width: 0;
 				display: flex;
 				align-items: center;
 				justify-content: center;
 				box-sizing: border-box;
 			}
-			.ascii-bg {
-				position: absolute;
-				inset: 0;
-				z-index: 0;
-				opacity: 0;
-				transition: opacity 0.4s ease;
-				pointer-events: none;
-			}
-			.landing-wrap:has(a[href="/projects"]:hover) .ascii-bg {
-				opacity: 1;
-			}
-			.landing-wrap:has(a[href="/projects"]:hover) nav.landing-nav {
-				text-shadow: 0 0 6px rgba(0,0,0,0.95), 0 1px 2px rgba(0,0,0,0.9);
-			}
-			nav.landing-nav {
+			.landing-content {
 				position: relative;
 				z-index: 1;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 1.75rem;
+				width: 100%;
+				max-width: 100%;
+				padding-inline: 1rem;
+				box-sizing: border-box;
+				min-width: 0;
+			}
+			.intro-frame {
+				width: 100%;
+				max-width: min(28rem, 100%);
+				font-family: "Ubuntu Mono", ui-monospace, monospace;
+				box-sizing: border-box;
+				min-width: 0;
+			}
+			.intro-frame-body {
+				padding: 0.4rem 0.65rem 0.75rem;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 0.75rem;
+				box-sizing: border-box;
+				min-width: 0;
+			}
+			.intro-frame-label {
+				margin: 0;
+				padding: 0 0 0.15rem;
+				width: 100%;
+				text-align: left;
+				font-size: 0.7rem;
+				color: var(--jd-bright);
+				letter-spacing: 0.02em;
+			}
+			.intro-frame-bullet {
+				margin-right: 0.35rem;
+				color: var(--jd-glow);
+			}
+			.intro-frame-chev {
+				margin-left: 0.35rem;
+				color: var(--jd-muted);
+				font-size: 0.65em;
+			}
+			.intro-frame .landing-about {
+				width: 100%;
+				padding-left: 0;
+				padding-right: 0;
+			}
+			.landing-portrait {
+				display: block;
+				width: min(13rem, 48vw);
+				height: auto;
+				border-radius: 0;
+				border: 2px solid var(--jd-border);
+				box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+			}
+			nav.landing-nav {
 				display: flex;
 				flex-direction: column;
 				align-items: center;
 				gap: 1.5rem;
 				font-family: "Ubuntu Mono", monospace;
 				font-size: 0.875rem;
-				color: white;
+				color: var(--jd-bright);
 			}
 			nav.landing-nav a {
-				color: white;
+				color: var(--jd-bright);
+			}
+			main.landing a {
+				color: var(--jd-bright);
+			}
+			/* Override global.css h2 { font-size: 2.441em } — unlayered rules beat Tailwind utilities */
+			.projects-column h2.projects-heading {
+				font-size: 0.875rem;
+				margin: 0;
+				color: var(--jd-bright);
 			}
 		</style>
 	</body>

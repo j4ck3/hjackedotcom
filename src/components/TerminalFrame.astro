@@ -1,0 +1,108 @@
+---
+/**
+ * Unicode box-drawing frame: corners and horizontal rules are U+2500 (─) and related glyphs.
+ * Long ─ runs live in the flex stretch column and clip with overflow:hidden (no horizontal scroll).
+ */
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+
+/** Enough ─ to span wide layouts; excess is clipped by .ruler-line-fill */
+const hRule = '─'.repeat(512);
+---
+
+<div class:list={['terminal-frame', className]}>
+	<div class="terminal-frame__ruler-wrap">
+		<div class="terminal-frame__ruler terminal-frame__ruler--top ruler-row">
+			<span class="ruler-frag">┌─</span>
+			<div class="terminal-frame__title">
+				<slot name="title" />
+			</div>
+			<span class="ruler-frag">─</span>
+			<span class="ruler-line-fill ruler-line-fill--top" aria-hidden="true">{hRule}</span>
+			<span class="ruler-frag">┐</span>
+		</div>
+	</div>
+	<div class="terminal-frame__body">
+		<slot />
+	</div>
+	<div class="terminal-frame__ruler-wrap">
+		<div class="terminal-frame__ruler terminal-frame__ruler--bot ruler-row" aria-hidden="true">
+			<span class="ruler-frag">└</span>
+			<span class="ruler-line-fill ruler-line-fill--bot" aria-hidden="true">{hRule}</span>
+			<span class="ruler-frag">┘</span>
+		</div>
+	</div>
+</div>
+
+<style>
+	.terminal-frame {
+		width: 100%;
+		max-width: min(28rem, 100%);
+		min-width: 0;
+		box-sizing: border-box;
+		font-family: 'Ubuntu Mono', ui-monospace, monospace;
+	}
+
+	.terminal-frame__ruler-wrap {
+		width: 100%;
+		max-width: 100%;
+		overflow-x: hidden;
+		box-sizing: border-box;
+	}
+
+	.ruler-row {
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: center;
+		width: 100%;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		font-size: 0.6875rem;
+		line-height: 1.4;
+		box-sizing: border-box;
+		/* Let flex children shrink below intrinsic unicode string width */
+		overflow-x: clip;
+	}
+
+	.ruler-frag {
+		flex-shrink: 0;
+		color: var(--jd-muted);
+	}
+
+	.ruler-line-fill {
+		flex: 1 1 0;
+		width: 0;
+		min-width: 0;
+		overflow: hidden;
+		overflow-x: clip;
+		white-space: nowrap;
+		margin: 0 0.15em;
+		color: var(--jd-muted);
+		opacity: 0.95;
+	}
+
+	.ruler-line-fill--bot {
+		margin-top: 0.2em;
+	}
+
+	.terminal-frame__title {
+		flex: 0 1 auto;
+		min-width: 0;
+		max-width: 100%;
+		font-size: 1rem;
+		line-height: 1.25;
+		color: var(--jd-bright);
+		overflow-wrap: anywhere;
+		word-break: break-word;
+	}
+
+	.terminal-frame__body {
+		padding: 0;
+		min-width: 0;
+		box-sizing: border-box;
+	}
+</style>

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import '../styles/global.css';
 
@@ -19,20 +20,17 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 		<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
 	</head>
 
-	<body>
+	<body class="site-page jd-site">
 		<main class="landing">
-			<div class="flex flex-col items-center gap-10 font-mono text-sm text-white" style="font-family: 'Ubuntu Mono', monospace;">
+			<div class="flex flex-col items-center gap-10 font-mono text-sm text-[var(--jd-text)]" style="font-family: 'Ubuntu Mono', monospace;">
 				<nav class="flex flex-col items-center gap-6">
-					<a href="/" class="text-white no-underline hover:opacity-90">Home</a>
-					<a href="/blog" class="text-white no-underline hover:opacity-90">Blog</a>
-					<a href="/about" class="text-white no-underline hover:opacity-90">About</a>
-					<a href="/projects" class="text-white no-underline hover:opacity-90">Projects</a>
-					<a href="/links" class="text-white no-underline hover:opacity-90">Links & Contact</a>
+					<a href="/" class="text-[var(--jd-bright)] no-underline hover:opacity-90">← Home</a>
+					<a href="/blog" class="text-[var(--jd-bright)] no-underline hover:opacity-90">Blog</a>
 				</nav>
-				<article class="flex flex-col items-center gap-6 pt-4 border-t border-gray-600 w-full max-w-md">
-					{heroImage && <Image width={720} height={360} src={heroImage} alt="" class="rounded-xl w-full" />}
+				<article class="flex flex-col items-center gap-6 pt-4 border-t border-[var(--jd-border-dim)] w-full max-w-md">
+					{heroImage && <Image width={720} height={360} src={heroImage} alt="" class="jd-hero w-full" />}
 					<div class="w-full flex flex-col gap-2">
-						<div class="text-gray-400 text-sm">
+						<div class="text-[var(--jd-muted)] text-sm">
 							<FormattedDate date={pubDate} />
 							{
 								updatedDate && (
@@ -40,19 +38,27 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 								)
 							}
 						</div>
-						<h1 class="m-0 text-base font-normal text-white">{title}</h1>
+						<h1 class="m-0 text-base font-normal text-[var(--jd-bright)]">{title}</h1>
 					</div>
-					<div class="w-full text-gray-400 text-sm leading-relaxed">
+					<div class="w-full text-[var(--jd-muted)] text-sm leading-relaxed">
 						<slot />
 					</div>
 				</article>
 			</div>
 		</main>
+		<SiteFooter />
 		<style>
+			.site-page {
+				min-height: 100vh;
+				display: flex;
+				flex-direction: column;
+				background: var(--jd-bg);
+			}
 			main.landing {
 				width: 100%;
 				max-width: none;
-				min-height: 100vh;
+				flex: 1 1 auto;
+				min-height: 0;
 				display: flex;
 				align-items: center;
 				justify-content: center;
@@ -60,7 +66,12 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 				padding: 0;
 			}
 			main.landing a {
-				color: white;
+				color: var(--jd-bright);
+			}
+			.jd-hero {
+				border: 3px ridge var(--jd-border);
+				border-radius: 0;
+				box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
 			}
 		</style>
 	</body>

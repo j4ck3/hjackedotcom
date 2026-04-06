@@ -1,21 +1,33 @@
 @import "tailwindcss";
 
 /*
-  Custom base styles (dark theme)
-  Based on Bear Blog's default CSS.
+  Purple “Johnny.Decimal-ish” terminal vibe — lowkey oldschool, lowkey ugly.
+  Inspired by structured index pages like https://johnnydecimal.com/
  */
 
 :root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
+	/* purple theme (replaces blue accent) */
+	--accent: #d946ef;
+	--accent-dark: #86198f;
 	--black: 15, 18, 25;
 	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
+	--gray-light: 232, 213, 239;
 	--gray-dark: 34, 41, 57;
 	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
 	--box-shadow:
 		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%), 0 16px 32px
 		rgba(var(--gray), 33%);
+
+	/* tuned for readability on dark purple (higher contrast, less muddy midtones) */
+	--jd-bg: #1a0d22;
+	--jd-bg-panel: #23142c;
+	--jd-bg-stripe: #170a1e;
+	--jd-border: #8f5faf;
+	--jd-border-dim: #5c336f;
+	--jd-text: #f4ebfa;
+	--jd-muted: #c9b0dc;
+	--jd-bright: #f5d6fe;
+	--jd-glow: #d946ef;
 }
 @font-face {
 	font-family: "Atkinson";
@@ -32,25 +44,41 @@
 	font-display: swap;
 }
 html {
-	background: black;
+	background: var(--jd-bg-stripe);
 }
 body {
-	font-family: "Atkinson", sans-serif;
+	font-family: "Atkinson", serif;
 	margin: 0;
 	padding: 0;
 	text-align: left;
-	background: black;
+	background-color: var(--jd-bg);
+	background-image: repeating-linear-gradient(
+		0deg,
+		transparent,
+		transparent 2px,
+		rgba(124, 63, 154, 0.022) 2px,
+		rgba(124, 63, 154, 0.022) 4px
+	);
 	word-wrap: break-word;
 	overflow-wrap: break-word;
-	color: rgb(var(--gray-light));
-	font-size: 20px;
-	line-height: 1.7;
+	color: var(--jd-text);
+	font-size: 18px;
+	line-height: 1.65;
 }
 main {
 	width: 720px;
 	max-width: calc(100% - 2em);
 	margin: auto;
 	padding: 3em 1em;
+}
+
+/* Landing / full-bleed pages: base `main` width/max-width must not constrain layout */
+main.landing {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
 }
 h1,
 h2,
@@ -59,8 +87,9 @@ h4,
 h5,
 h6 {
 	margin: 0 0 0.5rem 0;
-	color: white;
+	color: var(--jd-bright);
 	line-height: 1.2;
+	text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
 }
 h1 {
 	font-size: 3.052em;
@@ -82,10 +111,14 @@ b {
 	font-weight: 700;
 }
 a {
-	color: var(--accent);
+	color: var(--jd-bright);
+	text-decoration: underline;
+	text-decoration-style: dotted;
+	text-underline-offset: 3px;
 }
 a:hover {
-	color: var(--accent);
+	color: #fdf4ff;
+	text-decoration-style: solid;
 }
 p {
 	margin-bottom: 1em;
@@ -106,12 +139,14 @@ table {
 img {
 	max-width: 100%;
 	height: auto;
-	border-radius: 8px;
+	border-radius: 0;
 }
 code {
 	padding: 2px 5px;
-	background-color: rgba(255, 255, 255, 0.15);
-	border-radius: 2px;
+	background-color: rgba(192, 38, 211, 0.12);
+	border: 1px solid var(--jd-border-dim);
+	border-radius: 0;
+	font-family: ui-monospace, monospace;
 }
 pre {
 	padding: 1.5em;
@@ -121,14 +156,15 @@ pre > code {
 	all: unset;
 }
 blockquote {
-	border-left: 4px solid var(--accent);
+	border-left: 4px ridge var(--jd-border);
 	padding: 0 0 0 20px;
 	margin: 0;
 	font-size: 1.333em;
+	color: var(--jd-muted);
 }
 hr {
 	border: none;
-	border-top: 1px solid rgba(255, 255, 255, 0.2);
+	border-top: 1px dashed var(--jd-border-dim);
 }
 @media (max-width: 720px) {
 	body {
