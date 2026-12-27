@@ -1,0 +1,33 @@
+# Production stack for hjacke.com. Deployed by deploy/deploy.sh, which replaces
+# the tag below with the commit being deployed.
+name: hjackedotcom
+
+services:
+  hjackedotcom:
+    image: ghcr.io/j4ck3/hjackedotcom:GIT_SHA
+    container_name: hjackedotcom
+    restart: unless-stopped
+    init: true # passes on the stop signal, so the old container exits at once
+    environment:
+      NODE_ENV: production
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      start_interval: 1s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik"
+      - "traefik.http.routers.hjackedotcom.rule=Host(`hjacke.com`)"
+      - "traefik.http.routers.hjackedotcom.entrypoints=websecure"
+      - "traefik.http.routers.hjackedotcom.tls=true"
+      - "traefik.http.routers.hjackedotcom.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.hjackedotcom.service=hjackedotcom"
+      - "traefik.http.services.hjackedotcom.loadbalancer.server.port=8080"
+    networks:
+      - traefik
+
+networks:
+  traefik:
+    external: true

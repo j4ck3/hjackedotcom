@@ -14,12 +14,12 @@ compose_prod := "compose.yml"
 list:
 	@just --list
 
-# Open GitLab project in helium-browser (reuses existing window)
+# Open GitHub project in helium-browser (reuses existing window)
 repo:
-	@helium-browser "https://gitlab.com/j4ck3-group/hjackedotcom"
+	@helium-browser "https://github.com/j4ck3/hjackedotcom"
 
 jobs:
-	@helium-browser "https://gitlab.com/j4ck3-group/hjackedotcom/-/jobs?kind=BUILD"
+	@helium-browser "https://github.com/j4ck3/hjackedotcom/actions"
 
 # ─── Development ───────────────────────────────────────────────────────────
 # Run dev server locally (Vite + Convex)
@@ -67,11 +67,11 @@ ship:
 	git push
 
 # ─── Deployment (VPS via SSH alias `web`) ───────────────────────────────────
-# Deploy: SSH to web, pull latest image, restart compose
+# Redeploy master through GitHub Actions (a push to master deploys by itself)
 deploy:
-	ssh {{ssh_host}} "cd {{deploy_path}} && docker compose -f {{compose_prod}} pull && docker compose -f {{compose_prod}} up -d"
+	gh workflow run deploy.yml --ref master
 
-# Pull and restart (shorter alias)
+# Shorter alias
 up: deploy
 
 # Show logs on VPS
