@@ -1,108 +1,46 @@
 ---
 /**
- * Unicode box-drawing frame: corners and horizontal rules are U+2500 (─) and related glyphs.
- * Long ─ runs live in the flex stretch column and clip with overflow:hidden (no horizontal scroll).
+ * Terminal-style frame: a 1px box with the title set into the top rule,
+ * like ┌─ title ───┐. Drawn with borders so all four sides always meet.
  */
 interface Props {
 	class?: string;
 }
 
 const { class: className } = Astro.props;
-
-/** Enough ─ to span wide layouts; excess is clipped by .ruler-line-fill */
-const hRule = '─'.repeat(512);
 ---
 
 <div class:list={['terminal-frame', className]}>
-	<div class="terminal-frame__ruler-wrap">
-		<div class="terminal-frame__ruler terminal-frame__ruler--top ruler-row">
-			<span class="ruler-frag">┌─</span>
-			<div class="terminal-frame__title">
-				<slot name="title" />
-			</div>
-			<span class="ruler-frag">─</span>
-			<span class="ruler-line-fill ruler-line-fill--top" aria-hidden="true">{hRule}</span>
-			<span class="ruler-frag">┐</span>
-		</div>
-	</div>
-	<div class="terminal-frame__body">
-		<slot />
-	</div>
-	<div class="terminal-frame__ruler-wrap">
-		<div class="terminal-frame__ruler terminal-frame__ruler--bot ruler-row" aria-hidden="true">
-			<span class="ruler-frag">└</span>
-			<span class="ruler-line-fill ruler-line-fill--bot" aria-hidden="true">{hRule}</span>
-			<span class="ruler-frag">┘</span>
-		</div>
-	</div>
+	<div class="terminal-frame__title"><slot name="title" /></div>
+	<slot />
 </div>
 
 <style>
 	.terminal-frame {
-		width: 100%;
-		max-width: min(28rem, 100%);
+		position: relative;
 		min-width: 0;
-		box-sizing: border-box;
-		font-family: 'Ubuntu Mono', ui-monospace, monospace;
-	}
-
-	.terminal-frame__ruler-wrap {
-		width: 100%;
-		max-width: 100%;
-		overflow-x: hidden;
-		box-sizing: border-box;
-	}
-
-	.ruler-row {
-		display: flex;
-		flex-wrap: nowrap;
-		align-items: center;
-		width: 100%;
-		min-width: 0;
-		margin: 0;
-		padding: 0;
-		font-size: 0.6875rem;
-		line-height: 1.4;
-		box-sizing: border-box;
-		/* Let flex children shrink below intrinsic unicode string width */
-		overflow-x: clip;
-	}
-
-	.ruler-frag {
-		flex-shrink: 0;
-		color: var(--jd-muted);
-	}
-
-	.ruler-line-fill {
-		flex: 1 1 0;
-		width: 0;
-		min-width: 0;
-		overflow: hidden;
-		overflow-x: clip;
-		white-space: nowrap;
-		margin: 0 0.15em;
-		color: var(--jd-muted);
-		opacity: 0.95;
-	}
-
-	.ruler-line-fill--bot {
-		margin-top: 0.2em;
+		padding: 1.5rem 1.25rem 1.25rem;
+		border: 1px solid var(--jd-border);
+		transition: border-color 0.15s ease-out;
 	}
 
 	.terminal-frame__title {
-		flex: 0 1 auto;
-		min-width: 0;
-		max-width: 100%;
-		font-size: 1rem;
-		line-height: 1.25;
+		position: absolute;
+		top: 0;
+		left: 0.75rem;
+		max-width: calc(100% - 1.5rem);
+		padding-inline: 0.5rem;
+		transform: translateY(-50%);
+		background: var(--jd-bg);
 		color: var(--jd-bright);
-		overflow-wrap: anywhere;
-		word-break: break-word;
+		line-height: 1.25;
 	}
 
-	.terminal-frame__body {
-		padding: 0;
-		min-width: 0;
-		box-sizing: border-box;
+	.terminal-frame__title :global(:is(h2, h3)) {
+		margin: 0;
+		font-size: 1.125rem;
+		font-weight: 700;
+		line-height: inherit;
+		text-shadow: none;
 	}
 </style>

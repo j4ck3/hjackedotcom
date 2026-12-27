@@ -16,13 +16,10 @@ const posts = (await getCollection('blog')).sort(
 <html lang="en">
 	<head>
 		<BaseHead title={`Blog | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
 	</head>
 	<body class="site-page jd-site">
 		<main class="landing">
-			<div class="flex flex-col items-center gap-10 font-mono text-sm text-[var(--jd-text)]" style="font-family: 'Ubuntu Mono', monospace;">
+			<div class="flex flex-col items-center gap-10 font-mono text-sm text-[var(--jd-text)]">
 				<nav class="flex flex-col items-center gap-6">
 					<a href="/" class="text-[var(--jd-bright)] no-underline hover:opacity-90">← Home</a>
 				</nav>

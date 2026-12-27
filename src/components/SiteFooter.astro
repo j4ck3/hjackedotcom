@@ -5,10 +5,9 @@
 	.site-footer {
 		padding: 1.5rem 1rem 2rem;
 		text-align: center;
-		font-family: "Ubuntu Mono", ui-monospace, monospace;
-		font-size: 0.7rem;
+		font-size: 0.875rem;
 		background: var(--jd-bg-stripe);
-		border-top: 2px ridge var(--jd-border-dim);
+		border-top: 1px solid var(--jd-border-dim);
 		color: var(--jd-muted);
 		letter-spacing: 0.06em;
 	}
@@ -17,8 +16,8 @@
 		text-decoration: none;
 		border-bottom: 1px dotted var(--jd-border);
 	}
-	.site-footer a:hover {
-		color: var(--jd-bright);
-		border-bottom-style: solid;
+	.site-footer a:is(:hover, :focus-visible) {
+		color: var(--jd-bg);
+		border-bottom-color: transparent;
 	}
 </style>

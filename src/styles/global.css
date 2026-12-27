@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme {
+	--font-mono: "Ubuntu Mono", ui-monospace, monospace;
+}
+
 /*
   Purple “Johnny.Decimal-ish” terminal vibe — lowkey oldschool, lowkey ugly.
   Inspired by structured index pages like https://johnnydecimal.com/
@@ -19,46 +23,52 @@
 		rgba(var(--gray), 33%);
 
 	/* tuned for readability on dark purple (higher contrast, less muddy midtones) */
-	--jd-bg: #1a0d22;
-	--jd-bg-panel: #23142c;
-	--jd-bg-stripe: #170a1e;
+	--jd-bg: #211030;
+	--jd-bg-panel: #2a163b;
+	--jd-bg-stripe: #1b0c28;
 	--jd-border: #8f5faf;
-	--jd-border-dim: #5c336f;
+	--jd-border-dim: #633a7a;
 	--jd-text: #f4ebfa;
 	--jd-muted: #c9b0dc;
 	--jd-bright: #f5d6fe;
 	--jd-glow: #d946ef;
+	--jd-field: #3b2052;
 }
 @font-face {
-	font-family: "Atkinson";
-	src: url("/fonts/atkinson-regular.woff") format("woff");
+	font-family: "Ubuntu Mono";
+	src: url("/fonts/ubuntu-mono-regular.woff2") format("woff2");
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
-	font-family: "Atkinson";
-	src: url("/fonts/atkinson-bold.woff") format("woff");
+	font-family: "Ubuntu Mono";
+	src: url("/fonts/ubuntu-mono-bold.woff2") format("woff2");
 	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "VT323";
+	src: url("/fonts/vt323.woff2") format("woff2");
+	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
 }
 html {
 	background: var(--jd-bg-stripe);
 }
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
 body {
-	font-family: "Atkinson", serif;
+	font-family: var(--font-mono);
 	margin: 0;
 	padding: 0;
 	text-align: left;
 	background-color: var(--jd-bg);
-	background-image: repeating-linear-gradient(
-		0deg,
-		transparent,
-		transparent 2px,
-		rgba(124, 63, 154, 0.022) 2px,
-		rgba(124, 63, 154, 0.022) 4px
-	);
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	color: var(--jd-text);
@@ -116,9 +126,19 @@ a {
 	text-decoration-style: dotted;
 	text-underline-offset: 3px;
 }
-a:hover {
-	color: #fdf4ff;
-	text-decoration-style: solid;
+a:hover,
+a:focus-visible {
+	background-color: var(--jd-glow);
+	color: var(--jd-bg);
+	text-decoration-color: transparent;
+}
+:focus-visible {
+	outline: 2px solid var(--jd-glow);
+	outline-offset: 2px;
+}
+::selection {
+	background: var(--jd-glow);
+	color: var(--jd-bg);
 }
 p {
 	margin-bottom: 1em;

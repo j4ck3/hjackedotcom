@@ -1,0 +1,140 @@
+---
+/**
+ * Blocky islands that slowly merge and split, after the animation on Jacob's Ly
+ * login screen. Generated from noise, so it never loops. Fills its nearest
+ * positioned ancestor, which should clip its overflow.
+ */
+---
+
+<canvas class="island-field" aria-hidden="true"></canvas>
+
+<script>
+	// One canvas pixel per terminal cell, scaled up by CSS.
+	const CELL_W = 6;
+	const CELL_H = 9;
+	/** Cells between noise lattice points: sets the size of the islands. */
+	const GRID_X = 32;
+	const GRID_Y = 21;
+	const FPS = 10;
+	/** Seconds for a lattice point to move from one random value to the next. */
+	const DRIFT = 7;
+
+	/** Noise level, 0..1, above which a cell is part of an island. */
+	const LAND = 0.64;
+
+	const smooth = (t: number) => t * t * (3 - 2 * t);
+
+	/** Repeatable random number in 0..1 for an integer point. */
+	function hash(x: number, y: number, z: number) {
+		let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 1274126177);
+		h = Math.imul(h ^ (h >>> 13), 1103515245);
+		h = Math.imul(h ^ (h >>> 16), 1597334677);
+		return ((h ^ (h >>> 15)) >>> 0) / 4294967296;
+	}
+
+	function start(canvas: HTMLCanvasElement) {
+		const ctx = canvas.getContext('2d');
+		if (!ctx) return;
+
+		const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+		const [r, g, b] = getComputedStyle(canvas).color.match(/\d+/g)!.map(Number);
+		// A different patch of the field on every visit
+		const seed = Math.floor(Math.random() * 100000);
+		let image: ImageData;
+		let time = 0;
+
+		function draw() {
+			const { width, height } = image;
+			const stride = Math.ceil(width / GRID_X) + 1;
+			const lines = Math.ceil(height / GRID_Y) + 1;
+
+			// Time only touches the lattice; the cells just interpolate between its points.
+			const lattice = new Float32Array(stride * lines);
+			for (let j = 0; j < lines; j++) {
+				for (let i = 0; i < stride; i++) {
+					// Every point runs on its own offset, so the field never pulses as one
+					const t = time / DRIFT + hash(i, j, seed);
+					const step = Math.floor(t);
+					const from = hash(i, j, seed + step + 1);
+					const to = hash(i, j, seed + step + 2);
+					lattice[j * stride + i] = from + (to - from) * smooth(t - step);
+				}
+			}
+
+			for (let y = 0; y < height; y++) {
+				const row = Math.floor(y / GRID_Y) * stride;
+				const v = smooth((y % GRID_Y) / GRID_Y);
+				for (let x = 0; x < width; x++) {
+					const p = row + Math.floor(x / GRID_X);
+					const u = smooth((x % GRID_X) / GRID_X);
+					const top = lattice[p] + (lattice[p + 1] - lattice[p]) * u;
+					const bottom =
+						lattice[p + stride] + (lattice[p + stride + 1] - lattice[p + stride]) * u;
+					const level = top + (bottom - top) * v;
+					image.data[(y * width + x) * 4 + 3] = level > LAND ? 255 : 0;
+				}
+			}
+			ctx!.putImageData(image, 0, 0);
+		}
+
+		function resize() {
+			const width = Math.ceil(canvas.clientWidth / CELL_W);
+			const height = Math.ceil(canvas.clientHeight / CELL_H);
+			if (!width || !height || (image?.width === width && image.height === height)) return;
+			canvas.width = width;
+			canvas.height = height;
+			image = ctx!.createImageData(width, height);
+			for (let i = 0; i < image.data.length; i += 4) {
+				image.data[i] = r;
+				image.data[i + 1] = g;
+				image.data[i + 2] = b;
+			}
+			draw();
+		}
+
+		let frame = 0;
+		let onScreen = false;
+		let last = 0;
+		function tick(now: number) {
+			frame = requestAnimationFrame(tick);
+			if (now - last < 1000 / FPS) return;
+			last = now;
+			time += 1 / FPS;
+			draw();
+		}
+
+		// Browsers already stop animation frames in hidden tabs; this also stops when scrolled past.
+		function applyMotion() {
+			cancelAnimationFrame(frame);
+			if (onScreen && !reducedMotion.matches) frame = requestAnimationFrame(tick);
+		}
+
+		resize();
+		new ResizeObserver(resize).observe(canvas);
+		reducedMotion.addEventListener('change', applyMotion);
+		new IntersectionObserver((entries) => {
+			onScreen = entries[entries.length - 1].isIntersecting;
+			applyMotion();
+		}).observe(canvas);
+	}
+
+	const canvas = document.querySelector<HTMLCanvasElement>('.island-field');
+	if (canvas) start(canvas);
+</script>
+
+<style>
+	.island-field {
+		position: absolute;
+		z-index: -1;
+		top: 0;
+		left: 0;
+		/* Whole cells only */
+		width: 100%;
+		width: round(up, 100%, 6px);
+		height: 100%;
+		height: round(up, 100%, 9px);
+		color: var(--jd-field);
+		image-rendering: pixelated;
+		pointer-events: none;
+	}
+</style>

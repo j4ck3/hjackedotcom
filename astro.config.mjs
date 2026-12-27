@@ -10,7 +10,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://example.com",
+  site: "https://hjacke.com",
   integrations: [mdx(), sitemap(), svelte()],
   // Astro 5.4+ native option; vite.preview.allowedHosts is NOT used by astro preview (see withastro/astro#13060)
   server: {

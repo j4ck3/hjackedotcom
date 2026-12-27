@@ -1,91 +1,122 @@
 ---
-/**
- * Project card with Unicode terminal frame (via TerminalFrame).
- */
+/** A website I built: framed screenshot, description, stack and optional source link. */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 import TerminalFrame from './TerminalFrame.astro';
 
 interface Props {
-	title: string;
+	/** Hostname, shown as the title and linked over https */
+	domain: string;
+	image: ImageMetadata;
+	stack: string;
+	source?: string;
 }
 
-const { title } = Astro.props;
-
-/** Hostname-ish: has a dot, no spaces, looks like example.com or sub.example.co.uk */
-function isDomainLike(s: string): boolean {
-	const t = s.trim();
-	if (!t.includes('.') || /\s/.test(t)) return false;
-	return /^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i.test(t);
-}
-
-function hrefForTitle(s: string): string {
-	const t = s.trim();
-	if (/^https?:\/\//i.test(t)) return t;
-	return `https://${t}`;
-}
-
-const domain = isDomainLike(title);
-const href = domain ? hrefForTitle(title) : '';
+const { domain, image, stack, source } = Astro.props;
+const href = `https://${domain}`;
 ---
 
-<TerminalFrame class="project-box">
-	{
-		domain ? (
+<article class="project">
+	<TerminalFrame class="project__frame">
+		<h3 slot="title">
+			<a href={href} target="_blank" rel="noopener noreferrer">{domain}</a>
+		</h3>
+		<div class="project__body">
+			<!-- Same destination as the title, so keep it out of the tab order -->
 			<a
-				slot="title"
+				class="project__shot"
 				href={href}
-				class="project-box-title-link"
 				target="_blank"
 				rel="noopener noreferrer"
+				tabindex="-1"
+				aria-hidden="true"
 			>
-				{title}
+				<Image src={image} alt="" widths={[320, 640, 960]} sizes="(min-width: 640px) 280px, 90vw" />
 			</a>
-		) : (
-			<span class="project-box-title-text" slot="title">
-				{title}
-			</span>
-		)
-	}
-	<div class="project-box-body">
-		<h2 class="sr-only">{title}</h2>
-		<div class="project-box-slot text-center leading-relaxed lg:text-left">
-			<slot />
+			<div class="project__text">
+				<p><slot /></p>
+				<p class="project__stack">{stack}</p>
+				{
+					source && (
+						<a href={source} target="_blank" rel="noopener noreferrer" aria-label={`Source code for ${domain}`}>
+							source
+						</a>
+					)
+				}
+			</div>
 		</div>
-	</div>
-</TerminalFrame>
+	</TerminalFrame>
+</article>
 
 <style>
-	.project-box-body {
-		padding: 0.5rem 0.65rem 0.65rem;
+	.project__body {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.project__text {
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
-		box-sizing: border-box;
+		align-items: flex-start;
+		gap: 0.625rem;
 		min-width: 0;
 	}
 
-	.project-box-title-text,
-	.project-box-title-link {
-		color: var(--jd-bright);
+	.project__text p {
+		margin: 0;
+		text-wrap: pretty;
 	}
 
-	.project-box-title-link {
-		text-decoration: none;
-		transition:
-			background-color 0.12s ease,
-			color 0.12s ease;
+	.project__text .project__stack {
+		color: var(--jd-muted);
 	}
 
-	.project-box-title-link:hover,
-	.project-box-title-link:focus-visible {
-		background-color: var(--jd-bright) !important;
-		color: var(--jd-bg) !important;
+	.project__shot {
+		position: relative;
+		display: block;
+		align-self: start;
+		overflow: hidden;
+		border: 1px solid var(--jd-border-dim);
 	}
 
-	.project-box-slot {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-		font-size: 1rem;
-		line-height: 1.6;
+	.project__shot img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	@media (min-width: 640px) {
+		.project__body {
+			grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr);
+		}
+	}
+
+	/* Screenshots sit in the page's purple until you point at them. Touch gets full colour. */
+	@media (hover: hover) {
+		.project__shot::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: #c79be0;
+			mix-blend-mode: multiply;
+			transition: opacity 0.25s ease-out;
+		}
+
+		.project__shot img {
+			filter: grayscale(1);
+			transition: filter 0.25s ease-out;
+		}
+
+		.project:is(:hover, :focus-within) .project__shot::after {
+			opacity: 0;
+		}
+
+		.project:is(:hover, :focus-within) .project__shot img {
+			filter: none;
+		}
+
+		.project:hover :global(.project__frame) {
+			border-color: var(--jd-glow);
+		}
 	}
 </style>
